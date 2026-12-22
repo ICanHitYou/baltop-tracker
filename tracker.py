@@ -169,6 +169,7 @@ def record_snapshot(state, current, now):
         rank = info["rank"]
         bal = info["balance"]
         raw = info["raw"]
+        info["last_check_time"] = now_str
 
         if key not in players:
             players[key] = info
@@ -179,6 +180,7 @@ def record_snapshot(state, current, now):
 
         old_info = players[key]
         old_bal = old_info["balance"]
+        prev_time = old_info.get("last_check_time", "")
         diff = bal - old_bal
 
         update_networth(state, key, name, old_bal, bal, now_iso)
@@ -212,8 +214,9 @@ def record_snapshot(state, current, now):
 
             plus = "+" if diff > 0 else ""
             whale_tag = " 🐋" if is_whale else ""
+            time_span = f"{prev_time}–{now_str}" if prev_time and prev_time != now_str else now_str
             entry["events"].append(
-                f"{format_num(old_bal)} --&gt; {format_num(bal)} ({plus}{format_num(diff)}) [{now_str}]{whale_tag}"
+                f"{format_num(old_bal)} --&gt; {format_num(bal)} ({plus}{format_num(diff)}) [{time_span}]{whale_tag}"
             )
 
         players[key] = info
