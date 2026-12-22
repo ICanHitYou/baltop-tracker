@@ -11,10 +11,10 @@ URL = "https://netherite.gg" + "/leaderboard/skyblock/money"
 STATE_FILE = "top25_verlauf.json"
 TZ = ZoneInfo("Europe/Berlin")
 
-CHECKS_PER_RUN = 15          # 15 Checks = ca. 45 Minuten Abdeckung pro Lauf
-SLEEP_BETWEEN_CHECKS = 180   # 3 Minuten Pause zwischen den Checks
-MIN_DIFF_TRACK = 1_000_000   # Ab $1M Bewegung wird intern mitgezählt (0 = jede)
-ACTIVE_MIN_CHANGES = 10      # Ab wie vielen Änderungen in 2h jemand als "daueraktiv" gilt
+CHECKS_PER_RUN = 15          # 15 checks = ~45 min coverage per run
+SLEEP_BETWEEN_CHECKS = 180   # 3 min pause between checks
+MIN_DIFF_TRACK = 1_000_000   # Track changes >= 1M
+ACTIVE_MIN_CHANGES = 10      # Threshold for "Active" section
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
@@ -23,7 +23,7 @@ EVENT_NAME = os.environ.get("GITHUB_EVENT_NAME", "")
 
 def send_telegram(text):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        print("Kein Telegram Token/Chat-ID gesetzt:\n", text)
+        print("Missing Telegram Token/Chat-ID:\n", text)
         return
     host = "api.telegram.org"
     api_url = f"https://{host}/bot{TELEGRAM_TOKEN}/sendMessage"
@@ -47,14 +47,18 @@ def parse_money(raw):
     return float(clean)
 
 
-def format_short(val):
+def format_num(val):
     sign = "-" if val < 0 else ""
     v = abs(val)
     if v >= 1e9:
-        return f"{sign}${v/1e9:,.2f}B"
+        return f"{sign}{v/1e9:.2f}B"
     if v >= 1e6:
-        return f"{sign}${v/1e6:,.2f}M"
-    return f"{sign}${v:,.0f}"
+        s = f"{v/1e6:.2f}".rstrip("0").rstrip(".")
+        return f"{sign}{s}M"
+    if v >= 1e3:
+        s = f"{v/1e3:.1f}".rstrip("0").rstrip(".")
+        return f"{sign}{s}K"
+    return f"{sign}{v:.0f}"
 
 
 def fetch_top25():
@@ -124,17 +128,18 @@ def record_snapshot(state, current, now):
         if key not in players:
             players[key] = info
             if not any(e["name"].lower() == key for e in new_entries):
-                new_entries.append({"name": name, "rank": rank, "raw": raw, "time": now_str})
+                new_entries.append({"name": name, "balance": bal, "time": now_str})
             continue
 
         old_info = players[key]
-        diff = bal - old_info["balance"]
+        old_bal = old_info["balance"]
+        diff = bal - old_bal
 
         if abs(diff) >= MIN_DIFF_TRACK:
             if key not in changes:
                 changes[key] = {
                     "name": name,
-                    "start_bal": old_info["balance"],
+                    "start_bal": old_bal,
                     "start_raw": old_info["raw"],
                     "end_bal": bal,
                     "end_raw": raw,
@@ -148,7 +153,7 @@ def record_snapshot(state, current, now):
             entry["end_raw"] = raw
             entry["rank"] = rank
             plus = "+" if diff > 0 else ""
-            entry["events"].append(f"{now_str} ({plus}{format_short(diff)})")
+            entry["events"].append(f"{format_num(old_bal)} --&gt; {format_num(bal)} ({plus}{format_num(diff)}) [{now_str}]")
 
         players[key] = info
 
@@ -162,38 +167,38 @@ def build_and_send_summary(state, now):
     new_entries = state["new_entries"]
 
     active_list = []
-    single_list = []
+    other_list = []
 
     for key, entry in changes.items():
-        total_diff = entry["end_bal"] - entry["start_bal"]
-        plus = "+" if total_diff > 0 else ""
-        line = (
-            f"• <b>{entry['name']} (#{entry['rank']})</b> — <b>{entry['count']}x geändert</b> ({plus}{format_short(total_diff)})\n"
-            f"  <code>{entry['start_raw']}</code> → <code>{entry['end_raw']}</code>\n"
-            f"  <i>Verlauf: {', '.join(entry['events'][-6:])}</i>"
-        )
+        total_diff = abs(entry["end_bal"] - entry["start_bal"])
+        steps = "\n".join(entry["events"])
+        block = f"<b>{entry['name']} {entry['count']}x:</b>\n{steps}"
+
         if entry["count"] >= ACTIVE_MIN_CHANGES:
-            active_list.append((entry["count"], abs(total_diff), line))
+            active_list.append((entry["count"], total_diff, block))
         else:
-            single_list.append((entry["count"], abs(total_diff), line))
+            other_list.append((entry["count"], total_diff, block))
 
     active_list.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    single_list.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    other_list.sort(key=lambda x: (x[0], x[1]), reverse=True)
 
-    parts = [f"📊 <b>2h-Report Skyblock Top 25 ({now.strftime('%H:%M')} Uhr)</b>"]
+    parts = [f"📊 <b>2h Baltop Report ({now.strftime('%H:%M')})</b>"]
 
     if active_list:
-        parts.append(f"🔥 <b>Immer wieder Bewegung ({ACTIVE_MIN_CHANGES}+ Änderungen):</b>\n" + "\n\n".join(x[2] for x in active_list))
+        parts.append(f"🔥 <b>Active ({ACTIVE_MIN_CHANGES}x+):</b>\n\n" + "\n\n".join(x[2] for x in active_list))
 
-    if single_list:
-        parts.append(f"📌 <b>Einzelne Änderungen (1–{ACTIVE_MIN_CHANGES - 1}x):</b>\n" + "\n\n".join(x[2] for x in single_list))
+    if other_list:
+        parts.append(f"📌 <b>Other changes (1–{ACTIVE_MIN_CHANGES - 1}x):</b>\n\n" + "\n\n".join(x[2] for x in other_list))
 
     if new_entries:
-        new_lines = [f"• 🆕 <b>{e['name']}</b> auf #{e['rank']} ({e['raw']}, {e['time']})" for e in new_entries]
-        parts.append("✨ <b>Neu in den Top 25:</b>\n" + "\n".join(new_lines))
+        new_lines = []
+        for e in new_entries:
+            val_str = format_num(e["balance"]) if "balance" in e else e.get("raw", "")
+            new_lines.append(f"🆕 <b>{e['name']}</b> ({val_str}) [{e.get('time', '')}]")
+        parts.append("✨ <b>New in Top 25:</b>\n" + "\n".join(new_lines))
 
     if len(parts) == 1:
-        parts.append("Keine nennenswerten Kontobewegungen in den letzten 2 Stunden.")
+        parts.append("No balance changes in the last 2 hours.")
 
     send_telegram("\n\n".join(parts))
 
@@ -217,11 +222,11 @@ def main():
                     "new_entries": [],
                 }
                 save_state(state)
-                send_telegram(f"✅ <b>2h-Tracker aktiv!</b>\n{len(current)} Spieler gespeichert. Nächster Report zur nächsten geraden Stunde.")
+                send_telegram(f"✅ <b>2h Tracker active!</b>\nSaved {len(current)} players. Next report at the next even hour.")
                 return
             record_snapshot(state, current, now)
         else:
-            print(f"Check {i+1}: Keine Daten ausgelesen.")
+            print(f"Check {i+1}: No data fetched.")
 
         if i < CHECKS_PER_RUN - 1:
             time.sleep(SLEEP_BETWEEN_CHECKS)
