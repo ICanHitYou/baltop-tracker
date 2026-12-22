@@ -38,7 +38,7 @@ jobs:
 
       - name: Save history
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.email "actions@github.com"
           git config --local user.name "github-actions[bot]"
           git fetch origin main
           git reset --soft origin/main
@@ -47,3 +47,5 @@ jobs:
             git commit -m "Update Top 25 history"
             git push
           fi
+
+
