@@ -11,7 +11,7 @@ URL = "https://netherite.gg" + "/leaderboard/skyblock/money"
 STATE_FILE = "top25_verlauf.json"
 TZ = ZoneInfo("Europe/Berlin")
 
-CHECKS_PER_RUN = 3          # 2 Checks pro 5-Min-Lauf = ca. alle 2,5 Minuten
+CHECKS_PER_RUN = 15          # 2 Checks pro 5-Min-Lauf = ca. alle 2,5 Minuten
 SLEEP_BETWEEN_CHECKS = 180  # Sekunden Pause zwischen den zwei Checks
 MIN_DIFF_TRACK = 1_000_000  # Ab $1M Bewegung wird intern mitgezählt (0 = jede)
 ACTIVE_MIN_CHANGES = 10      # Ab wie vielen Änderungen in 2h jemand als "daueraktiv" gilt
