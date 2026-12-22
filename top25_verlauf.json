@@ -1,5 +1,5 @@
 {
-  "last_report_slot": "2026-12-22-5",
+  "last_report_slot": "2026-12-22-6",
   "players": {
     "t0giz": {
       "rank": 1,
@@ -10,29 +10,29 @@
     "mister_spaghetti": {
       "rank": 2,
       "name": "mister_spaghetti",
-      "balance": 5743221321.74,
-      "raw": "$5,743,221,321.74"
+      "balance": 5791187803.9,
+      "raw": "$5,791,187,803.90"
     },
     "championcips": {
-      "rank": 19,
+      "rank": 14,
       "name": "Championcips",
-      "balance": 678611139.1,
-      "raw": "$678,611,139.10"
+      "balance": 1392612176.56,
+      "raw": "$1,392,612,176.56"
     },
     "bchayden": {
       "rank": 3,
       "name": "bchayden",
-      "balance": 4548863698.53,
-      "raw": "$4,548,863,698.53"
+      "balance": 5178881909.87,
+      "raw": "$5,178,881,909.87"
     },
     "blyadfull": {
-      "rank": 4,
+      "rank": 5,
       "name": "BlyadFull",
       "balance": 3628527052.89,
       "raw": "$3,628,527,052.89"
     },
     "thickyminaj": {
-      "rank": 5,
+      "rank": 6,
       "name": "ThickyMinaj",
       "balance": 2894678075.08,
       "raw": "$2,894,678,075.08"
@@ -80,55 +80,55 @@
       "raw": "$1,515,374,883.75"
     },
     "nirianthia": {
-      "rank": 14,
+      "rank": 15,
       "name": "Nirianthia",
       "balance": 1019864304.57,
       "raw": "$1,019,864,304.57"
     },
     "ghcn": {
-      "rank": 15,
+      "rank": 17,
       "name": "ghcn",
       "balance": 998378177.56,
       "raw": "$998,378,177.56"
     },
     ".wtb2bunnypro": {
-      "rank": 16,
+      "rank": 18,
       "name": ".WTB2BunnyPro",
       "balance": 919012274.51,
       "raw": "$919,012,274.51"
     },
     "notwalkerr": {
-      "rank": 17,
+      "rank": 16,
       "name": "NotWalkerr",
-      "balance": 877882182.16,
-      "raw": "$877,882,182.16"
+      "balance": 1005709156.65,
+      "raw": "$1,005,709,156.65"
     },
     "doubledmydouble": {
-      "rank": 18,
+      "rank": 19,
       "name": "DoubledMyDouble",
       "balance": 789371535.13,
       "raw": "$789,371,535.13"
     },
     "sarzentto": {
-      "rank": 20,
+      "rank": 21,
       "name": "sarzentto",
       "balance": 668700447.72,
       "raw": "$668,700,447.72"
     },
     "ashadri": {
-      "rank": 21,
+      "rank": 22,
       "name": "AshAdri",
       "balance": 641290962.29,
       "raw": "$641,290,962.29"
     },
     "tw1xb0r": {
-      "rank": 22,
+      "rank": 23,
       "name": "Tw1xb0r",
       "balance": 625889640.71,
       "raw": "$625,889,640.71"
     },
     "blobblob12345": {
-      "rank": 23,
+      "rank": 24,
       "name": "Blobblob12345",
       "balance": 605449389.88,
       "raw": "$605,449,389.88"
@@ -140,10 +140,10 @@
       "raw": "$534,425,181.90"
     },
     "rileybt18": {
-      "rank": 24,
+      "rank": 25,
       "name": "Rileybt18",
-      "balance": 457135954.68,
-      "raw": "$457,135,954.68"
+      "balance": 457089301.85,
+      "raw": "$457,089,301.85"
     },
     "lourenss": {
       "rank": 25,
@@ -152,10 +152,16 @@
       "raw": "$444,745,600.85"
     },
     "2inchgrinch_": {
-      "rank": 6,
+      "rank": 4,
       "name": "2InchGrinch_",
-      "balance": 2691319768.8,
-      "raw": "$2,691,319,768.80"
+      "balance": 3658043458.46,
+      "raw": "$3,658,043,458.46"
+    },
+    "tipurciolek": {
+      "rank": 20,
+      "name": "Tipurciolek",
+      "balance": 777084137.44,
+      "raw": "$777,084,137.44"
     }
   },
   "window_changes": {},
