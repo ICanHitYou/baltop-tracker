@@ -14,7 +14,7 @@ TZ = ZoneInfo("Europe/Berlin")
 CHECKS_PER_RUN = 2          # 2 Checks pro 5-Min-Lauf = ca. alle 2,5 Minuten
 SLEEP_BETWEEN_CHECKS = 150  # Sekunden Pause zwischen den zwei Checks
 MIN_DIFF_TRACK = 1_000_000  # Ab $1M Bewegung wird intern mitgezählt (0 = jede)
-ACTIVE_MIN_CHANGES = 3      # Ab wie vielen Änderungen in 2h jemand als "daueraktiv" gilt
+ACTIVE_MIN_CHANGES = 10      # Ab wie vielen Änderungen in 2h jemand als "daueraktiv" gilt
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
