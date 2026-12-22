@@ -11,11 +11,12 @@ URL = "https://netherite.gg" + "/leaderboard/skyblock/money"
 STATE_FILE = "top25_verlauf.json"
 TZ = ZoneInfo("Europe/Berlin")
 
-CHECKS_PER_RUN = 30            # 15 checks = ~45 min coverage per run
-SLEEP_BETWEEN_CHECKS = 90     # 3 min pause between checks
+CHECKS_PER_RUN = 30            # 30 checks = ~45 min coverage per run
+SLEEP_BETWEEN_CHECKS = 90      # 90 sec pause between checks
 MIN_DIFF_TRACK = 1_000_000     # Track changes >= 1M
 ACTIVE_MIN_CHANGES = 20        # Threshold for "Active" section
-WHALE_ALERT_DIFF = 250_000_000 # Single jump >= 750M triggers Whale highlight
+WHALE_ALERT_DIFF = 750_000_000 # Single jump >= 750M triggers Whale highlight
+DAILY_NETWORTH_HOUR = 20       # Hour (0-23) for daily Top 10 Estimated Networth report
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
@@ -62,6 +63,15 @@ def format_num(val):
     return f"{sign}{v:.0f}"
 
 
+def format_duration(mins):
+    mins = max(2, int(round(mins)))
+    if mins >= 60:
+        h = mins // 60
+        m = mins % 60
+        return f"{h}h {m}m" if m > 0 else f"{h}h"
+    return f"{mins}m"
+
+
 def fetch_top25():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -102,10 +112,14 @@ def load_state():
     if "players" not in data:
         return {
             "last_report_slot": "",
+            "last_daily_date": "",
             "players": data,
+            "networth": {},
             "window_changes": {},
             "new_entries": [],
         }
+    data.setdefault("last_daily_date", "")
+    data.setdefault("networth", {})
     return data
 
 
@@ -114,8 +128,38 @@ def save_state(state):
         json.dump(state, f, indent=2)
 
 
+def update_networth(state, key, name, old_bal, new_bal, now_iso):
+    nw = state["networth"]
+    if key not in nw:
+        nw[key] = {
+            "name": name,
+            "est_networth": max(old_bal, new_bal),
+            "visible_bal": new_bal,
+            "total_gained": max(0.0, new_bal - old_bal),
+            "last_seen": now_iso,
+        }
+        return
+
+    entry = nw[key]
+    entry["name"] = name
+    entry["visible_bal"] = new_bal
+    entry["last_seen"] = now_iso
+
+    diff = new_bal - old_bal
+    if diff > 0:
+        entry["est_networth"] += diff
+        entry["total_gained"] = entry.get("total_gained", 0.0) + diff
+
+    # Falls sichtbarer Kontostand höher liegt als bisherige Schätzung, anpassen
+    if new_bal > entry["est_networth"]:
+        entry["est_networth"] = new_bal
+
+
 def record_snapshot(state, current, now):
     now_str = now.strftime("%H:%M")
+    now_ts = now.timestamp()
+    now_iso = now.strftime("%Y-%m-%d %H:%M")
+
     players = state["players"]
     changes = state["window_changes"]
     new_entries = state["new_entries"]
@@ -128,6 +172,7 @@ def record_snapshot(state, current, now):
 
         if key not in players:
             players[key] = info
+            update_networth(state, key, name, bal, bal, now_iso)
             if not any(e["name"].lower() == key for e in new_entries):
                 new_entries.append({"name": name, "balance": bal, "time": now_str})
             continue
@@ -135,6 +180,8 @@ def record_snapshot(state, current, now):
         old_info = players[key]
         old_bal = old_info["balance"]
         diff = bal - old_bal
+
+        update_networth(state, key, name, old_bal, bal, now_iso)
 
         if abs(diff) >= MIN_DIFF_TRACK:
             if key not in changes:
@@ -147,6 +194,8 @@ def record_snapshot(state, current, now):
                     "rank": rank,
                     "count": 0,
                     "has_whale": False,
+                    "first_ts": now_ts,
+                    "last_ts": now_ts,
                     "events": [],
                 }
             entry = changes[key]
@@ -154,6 +203,8 @@ def record_snapshot(state, current, now):
             entry["end_bal"] = bal
             entry["end_raw"] = raw
             entry["rank"] = rank
+            entry.setdefault("first_ts", now_ts)
+            entry["last_ts"] = now_ts
 
             is_whale = abs(diff) >= WHALE_ALERT_DIFF
             if is_whale:
@@ -184,13 +235,20 @@ def build_and_send_summary(state, now):
         net_diff = entry["end_bal"] - entry["start_bal"]
         plus = "+" if net_diff > 0 else ""
         steps = "\n".join(entry["events"])
-        block = f"<b>{entry['name']} {entry['count']}x ({plus}{format_num(net_diff)} net):</b>\n{steps}"
 
         if entry["count"] >= ACTIVE_MIN_CHANGES:
+            span_mins = (entry.get("last_ts", 0) - entry.get("first_ts", 0)) / 60.0
+            active_dur = format_duration(span_mins + 2)
+            header = f"<b>{entry['name']} {entry['count']}x (~{active_dur} active, {plus}{format_num(net_diff)} net):</b>"
+            block = f"{header}\n{steps}"
             active_list.append((entry["count"], abs(net_diff), block))
         elif entry.get("has_whale"):
+            header = f"<b>{entry['name']} {entry['count']}x ({plus}{format_num(net_diff)} net):</b>"
+            block = f"{header}\n{steps}"
             whale_list.append((abs(net_diff), entry["count"], block))
         else:
+            header = f"<b>{entry['name']} {entry['count']}x ({plus}{format_num(net_diff)} net):</b>"
+            block = f"{header}\n{steps}"
             other_list.append((entry["count"], abs(net_diff), block))
 
     active_list.sort(key=lambda x: (x[0], x[1]), reverse=True)
@@ -224,6 +282,22 @@ def build_and_send_summary(state, now):
     state["new_entries"] = []
 
 
+def build_and_send_daily_networth(state, now):
+    nw = state.get("networth", {})
+    if not nw:
+        return
+
+    ranked = sorted(nw.values(), key=lambda x: x["est_networth"], reverse=True)[:10]
+    lines = [f"💎 <b>Daily Estimated Networth Top 10 ({now.strftime('%Y-%m-%d')})</b>\n"]
+
+    for idx, p in enumerate(ranked, start=1):
+        est_str = format_num(p["est_networth"])
+        vis_str = format_num(p["visible_bal"])
+        lines.append(f"{idx}. <b>{p['name']}</b> — Est: <b>{est_str}</b> (Visible: {vis_str})")
+
+    send_telegram("\n".join(lines))
+
+
 def main():
     state = load_state()
 
@@ -235,10 +309,14 @@ def main():
             if state is None:
                 state = {
                     "last_report_slot": f"{now.strftime('%Y-%m-%d')}-{now.hour // 2}",
+                    "last_daily_date": "",
                     "players": current,
+                    "networth": {},
                     "window_changes": {},
                     "new_entries": [],
                 }
+                for key, info in current.items():
+                    update_networth(state, key, info["name"], info["balance"], info["balance"], now.strftime("%Y-%m-%d %H:%M"))
                 save_state(state)
                 send_telegram(f"✅ <b>2h Tracker active!</b>\nSaved {len(current)} players. Next report at the next even hour.")
                 return
@@ -252,6 +330,11 @@ def main():
             if is_two_hour_mark or is_manual_test:
                 build_and_send_summary(state, now)
                 state["last_report_slot"] = current_slot
+
+            today_str = now.strftime("%Y-%m-%d")
+            if (now.hour >= DAILY_NETWORTH_HOUR) and (state.get("last_daily_date") != today_str):
+                build_and_send_daily_networth(state, now)
+                state["last_daily_date"] = today_str
         else:
             print(f"Check {i+1}: No data fetched.")
 
