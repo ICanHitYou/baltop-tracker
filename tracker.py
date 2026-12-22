@@ -11,7 +11,7 @@ URL = "https://netherite.gg" + "/leaderboard/skyblock/money"
 STATE_FILE = "top25_verlauf.json"
 TZ = ZoneInfo("Europe/Berlin")
 
-CHECKS_PER_RUN = 30            # 30 checks = ~45 min coverage per run
+CHECKS_PER_RUN = 18            # 30 checks = ~45 min coverage per run
 SLEEP_BETWEEN_CHECKS = 90      # 90 sec pause between checks
 MIN_DIFF_TRACK = 1_000_000     # Track changes >= 1M
 ACTIVE_MIN_CHANGES = 20        # Threshold for "Active" section
