@@ -2,7 +2,7 @@ name: Netherite Top 25 Tracker
 
 on:
   schedule:
-    - cron: '*/35 * * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 concurrency:
