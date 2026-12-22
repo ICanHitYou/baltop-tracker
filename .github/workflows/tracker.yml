@@ -43,6 +43,6 @@ jobs:
           git add top25_verlauf.json
           if ! git diff --staged --quiet; then
             git commit -m "Update Top 25 history"
-            git pull --rebase origin main || true
+            git pull -X ours --no-edit origin main || true
             git push
           fi
