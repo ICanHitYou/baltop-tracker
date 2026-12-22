@@ -10,11 +10,11 @@
     "mister_spaghetti": {
       "rank": 2,
       "name": "mister_spaghetti",
-      "balance": 5791187803.9,
-      "raw": "$5,791,187,803.90"
+      "balance": 5837342546.82,
+      "raw": "$5,837,342,546.82"
     },
     "championcips": {
-      "rank": 14,
+      "rank": 15,
       "name": "Championcips",
       "balance": 1392612176.56,
       "raw": "$1,392,612,176.56"
@@ -22,8 +22,8 @@
     "bchayden": {
       "rank": 3,
       "name": "bchayden",
-      "balance": 5178881909.87,
-      "raw": "$5,178,881,909.87"
+      "balance": 5219832851.47,
+      "raw": "$5,219,832,851.47"
     },
     "blyadfull": {
       "rank": 5,
@@ -50,49 +50,49 @@
       "raw": "$2,423,084,751.31"
     },
     "killswitch3667": {
-      "rank": 9,
+      "rank": 10,
       "name": "KILLSWITCH3667",
       "balance": 2133130015.55,
       "raw": "$2,133,130,015.55"
     },
     "ohprime_": {
-      "rank": 10,
+      "rank": 11,
       "name": "OhPrime_",
       "balance": 1976617488.99,
       "raw": "$1,976,617,488.99"
     },
     "icanhityou": {
-      "rank": 11,
+      "rank": 12,
       "name": "ICanHitYou",
       "balance": 1812767844.2,
       "raw": "$1,812,767,844.20"
     },
     "ajdoo": {
-      "rank": 12,
+      "rank": 13,
       "name": "Ajdoo",
       "balance": 1784791967.46,
       "raw": "$1,784,791,967.46"
     },
     "xrockyy": {
-      "rank": 13,
+      "rank": 14,
       "name": "xRocKyy",
       "balance": 1515374883.75,
       "raw": "$1,515,374,883.75"
     },
     "nirianthia": {
-      "rank": 15,
+      "rank": 17,
       "name": "Nirianthia",
       "balance": 1019864304.57,
       "raw": "$1,019,864,304.57"
     },
     "ghcn": {
-      "rank": 17,
+      "rank": 18,
       "name": "ghcn",
       "balance": 998378177.56,
       "raw": "$998,378,177.56"
     },
     ".wtb2bunnypro": {
-      "rank": 18,
+      "rank": 19,
       "name": ".WTB2BunnyPro",
       "balance": 919012274.51,
       "raw": "$919,012,274.51"
@@ -100,11 +100,11 @@
     "notwalkerr": {
       "rank": 16,
       "name": "NotWalkerr",
-      "balance": 1005709156.65,
-      "raw": "$1,005,709,156.65"
+      "balance": 1080002473.29,
+      "raw": "$1,080,002,473.29"
     },
     "doubledmydouble": {
-      "rank": 19,
+      "rank": 20,
       "name": "DoubledMyDouble",
       "balance": 789371535.13,
       "raw": "$789,371,535.13"
@@ -142,8 +142,8 @@
     "rileybt18": {
       "rank": 25,
       "name": "Rileybt18",
-      "balance": 457089301.85,
-      "raw": "$457,089,301.85"
+      "balance": 446922901.85,
+      "raw": "$446,922,901.85"
     },
     "lourenss": {
       "rank": 25,
@@ -158,12 +158,75 @@
       "raw": "$3,658,043,458.46"
     },
     "tipurciolek": {
-      "rank": 20,
+      "rank": 9,
       "name": "Tipurciolek",
-      "balance": 777084137.44,
-      "raw": "$777,084,137.44"
+      "balance": 2244739413.01,
+      "raw": "$2,244,739,413.01"
     }
   },
-  "window_changes": {},
+  "window_changes": {
+    "mister_spaghetti": {
+      "name": "mister_spaghetti",
+      "start_bal": 5791187803.9,
+      "start_raw": "$5,791,187,803.90",
+      "end_bal": 5837342546.82,
+      "end_raw": "$5,837,342,546.82",
+      "rank": 2,
+      "count": 1,
+      "events": [
+        "12:48 (+$46.15M)"
+      ]
+    },
+    "bchayden": {
+      "name": "bchayden",
+      "start_bal": 5178881909.87,
+      "start_raw": "$5,178,881,909.87",
+      "end_bal": 5219832851.47,
+      "end_raw": "$5,219,832,851.47",
+      "rank": 3,
+      "count": 1,
+      "events": [
+        "12:48 (+$40.95M)"
+      ]
+    },
+    "tipurciolek": {
+      "name": "Tipurciolek",
+      "start_bal": 777084137.44,
+      "start_raw": "$777,084,137.44",
+      "end_bal": 2244739413.01,
+      "end_raw": "$2,244,739,413.01",
+      "rank": 9,
+      "count": 3,
+      "events": [
+        "12:48 (+$1.26B)",
+        "12:51 (+$105.55M)",
+        "12:54 (+$102.58M)"
+      ]
+    },
+    "notwalkerr": {
+      "name": "NotWalkerr",
+      "start_bal": 1005709156.65,
+      "start_raw": "$1,005,709,156.65",
+      "end_bal": 1080002473.29,
+      "end_raw": "$1,080,002,473.29",
+      "rank": 16,
+      "count": 1,
+      "events": [
+        "12:48 (+$74.29M)"
+      ]
+    },
+    "rileybt18": {
+      "name": "Rileybt18",
+      "start_bal": 456922901.85,
+      "start_raw": "$456,922,901.85",
+      "end_bal": 446922901.85,
+      "end_raw": "$446,922,901.85",
+      "rank": 25,
+      "count": 1,
+      "events": [
+        "12:51 (-$10.00M)"
+      ]
+    }
+  },
   "new_entries": []
 }
