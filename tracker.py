@@ -11,11 +11,11 @@ URL = "https://netherite.gg" + "/leaderboard/skyblock/money"
 STATE_FILE = "top25_verlauf.json"
 TZ = ZoneInfo("Europe/Berlin")
 
-CHECKS_PER_RUN = 15            # 15 checks = ~45 min coverage per run
-SLEEP_BETWEEN_CHECKS = 180     # 3 min pause between checks
+CHECKS_PER_RUN = 30            # 15 checks = ~45 min coverage per run
+SLEEP_BETWEEN_CHECKS = 90     # 3 min pause between checks
 MIN_DIFF_TRACK = 1_000_000     # Track changes >= 1M
-ACTIVE_MIN_CHANGES = 10        # Threshold for "Active" section
-WHALE_ALERT_DIFF = 750_000_000 # Single jump >= 750M triggers Whale highlight
+ACTIVE_MIN_CHANGES = 20        # Threshold for "Active" section
+WHALE_ALERT_DIFF = 250_000_000 # Single jump >= 750M triggers Whale highlight
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
