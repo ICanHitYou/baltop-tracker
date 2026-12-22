@@ -10,8 +10,8 @@
     "mister_spaghetti": {
       "rank": 2,
       "name": "mister_spaghetti",
-      "balance": 5837342546.82,
-      "raw": "$5,837,342,546.82"
+      "balance": 6246511279.48,
+      "raw": "$6,246,511,279.48"
     },
     "championcips": {
       "rank": 15,
@@ -50,25 +50,25 @@
       "raw": "$2,423,084,751.31"
     },
     "killswitch3667": {
-      "rank": 10,
+      "rank": 9,
       "name": "KILLSWITCH3667",
       "balance": 2133130015.55,
       "raw": "$2,133,130,015.55"
     },
     "ohprime_": {
-      "rank": 11,
+      "rank": 10,
       "name": "OhPrime_",
       "balance": 1976617488.99,
       "raw": "$1,976,617,488.99"
     },
     "icanhityou": {
-      "rank": 12,
+      "rank": 11,
       "name": "ICanHitYou",
       "balance": 1812767844.2,
       "raw": "$1,812,767,844.20"
     },
     "ajdoo": {
-      "rank": 13,
+      "rank": 12,
       "name": "Ajdoo",
       "balance": 1784791967.46,
       "raw": "$1,784,791,967.46"
@@ -142,8 +142,8 @@
     "rileybt18": {
       "rank": 25,
       "name": "Rileybt18",
-      "balance": 446922901.85,
-      "raw": "$446,922,901.85"
+      "balance": 446922791.16,
+      "raw": "$446,922,791.16"
     },
     "lourenss": {
       "rank": 25,
@@ -158,10 +158,16 @@
       "raw": "$3,658,043,458.46"
     },
     "tipurciolek": {
-      "rank": 9,
+      "rank": 6,
       "name": "Tipurciolek",
-      "balance": 2244739413.01,
-      "raw": "$2,244,739,413.01"
+      "balance": 3544628265.33,
+      "raw": "$3,544,628,265.33"
+    },
+    "bestsologrinder": {
+      "rank": 13,
+      "name": "BestSoloGrinder",
+      "balance": 1573963571.65,
+      "raw": "$1,573,963,571.65"
     }
   },
   "window_changes": {
@@ -169,12 +175,15 @@
       "name": "mister_spaghetti",
       "start_bal": 5791187803.9,
       "start_raw": "$5,791,187,803.90",
-      "end_bal": 5837342546.82,
-      "end_raw": "$5,837,342,546.82",
+      "end_bal": 6246511279.48,
+      "end_raw": "$6,246,511,279.48",
       "rank": 2,
-      "count": 1,
+      "count": 4,
       "events": [
-        "12:48 (+$46.15M)"
+        "12:48 (+$46.15M)",
+        "13:30 (+$144.40M)",
+        "13:33 (+$145.12M)",
+        "13:37 (+$119.64M)"
       ]
     },
     "bchayden": {
@@ -193,14 +202,16 @@
       "name": "Tipurciolek",
       "start_bal": 777084137.44,
       "start_raw": "$777,084,137.44",
-      "end_bal": 2244739413.01,
-      "end_raw": "$2,244,739,413.01",
-      "rank": 9,
-      "count": 3,
+      "end_bal": 3544628265.33,
+      "end_raw": "$3,544,628,265.33",
+      "rank": 6,
+      "count": 5,
       "events": [
         "12:48 (+$1.26B)",
         "12:51 (+$105.55M)",
-        "12:54 (+$102.58M)"
+        "12:54 (+$102.58M)",
+        "13:30 (+$1.20B)",
+        "13:33 (+$102.06M)"
       ]
     },
     "notwalkerr": {
@@ -226,7 +237,27 @@
       "events": [
         "12:51 (-$10.00M)"
       ]
+    },
+    "bestsologrinder": {
+      "name": "BestSoloGrinder",
+      "start_bal": 1291149137.3,
+      "start_raw": "$1,291,149,137.30",
+      "end_bal": 1573963571.65,
+      "end_raw": "$1,573,963,571.65",
+      "rank": 13,
+      "count": 2,
+      "events": [
+        "13:33 (+$137.24M)",
+        "13:37 (+$145.58M)"
+      ]
     }
   },
-  "new_entries": []
+  "new_entries": [
+    {
+      "name": "BestSoloGrinder",
+      "rank": 16,
+      "raw": "$1,291,149,137.30",
+      "time": "13:30"
+    }
+  ]
 }
