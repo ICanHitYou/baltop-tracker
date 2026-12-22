@@ -234,21 +234,22 @@ def build_and_send_summary(state, now):
     for key, entry in changes.items():
         net_diff = entry["end_bal"] - entry["start_bal"]
         plus = "+" if net_diff > 0 else ""
-        steps = "\n".join(entry["events"])
+        summary_range = f"  {format_num(entry['start_bal'])} --&gt; {format_num(entry['end_bal'])}"
+        steps = "\n".join(f"  {ev}" for ev in entry["events"])
 
         if entry["count"] >= ACTIVE_MIN_CHANGES:
             span_mins = (entry.get("last_ts", 0) - entry.get("first_ts", 0)) / 60.0
             active_dur = format_duration(span_mins + 2)
-            header = f"<b>{entry['name']} {entry['count']}x (~{active_dur} active, {plus}{format_num(net_diff)} net):</b>"
-            block = f"{header}\n{steps}"
+            header = f"• <b>{entry['name']}</b> — {entry['count']}x (~{active_dur} active, {plus}{format_num(net_diff)} net)"
+            block = f"{header}\n{summary_range}\n  History:\n{steps}"
             active_list.append((entry["count"], abs(net_diff), block))
         elif entry.get("has_whale"):
-            header = f"<b>{entry['name']} {entry['count']}x ({plus}{format_num(net_diff)} net):</b>"
-            block = f"{header}\n{steps}"
+            header = f"• <b>{entry['name']}</b> — {entry['count']}x ({plus}{format_num(net_diff)} net)"
+            block = f"{header}\n{summary_range}\n  History:\n{steps}"
             whale_list.append((abs(net_diff), entry["count"], block))
         else:
-            header = f"<b>{entry['name']} {entry['count']}x ({plus}{format_num(net_diff)} net):</b>"
-            block = f"{header}\n{steps}"
+            header = f"• <b>{entry['name']}</b> — {entry['count']}x ({plus}{format_num(net_diff)} net)"
+            block = f"{header}\n{summary_range}\n  History:\n{steps}"
             other_list.append((entry["count"], abs(net_diff), block))
 
     active_list.sort(key=lambda x: (x[0], x[1]), reverse=True)
@@ -258,19 +259,19 @@ def build_and_send_summary(state, now):
     parts = [f"📊 <b>2h Baltop Report ({now.strftime('%H:%M')})</b>"]
 
     if active_list:
-        parts.append(f"🔥 <b>Active ({ACTIVE_MIN_CHANGES}x+):</b>\n\n" + "\n\n".join(x[2] for x in active_list))
+        parts.append("🔥 <b>Active Players:</b>\n" + "\n\n".join(x[2] for x in active_list))
 
     if whale_list:
-        parts.append(f"🐋 <b>Whale Moves ({format_num(WHALE_ALERT_DIFF)}+ jump):</b>\n\n" + "\n\n".join(x[2] for x in whale_list))
+        parts.append(f"🐋 <b>Whale Moves ({format_num(WHALE_ALERT_DIFF)}+ jump):</b>\n" + "\n\n".join(x[2] for x in whale_list))
 
     if other_list:
-        parts.append(f"📌 <b>Other changes (1–{ACTIVE_MIN_CHANGES - 1}x):</b>\n\n" + "\n\n".join(x[2] for x in other_list))
+        parts.append("📌 <b>Other Changes:</b>\n" + "\n\n".join(x[2] for x in other_list))
 
     if new_entries:
         new_lines = []
         for e in new_entries:
             val_str = format_num(e["balance"]) if "balance" in e else e.get("raw", "")
-            new_lines.append(f"🆕 <b>{e['name']}</b> ({val_str}) [{e.get('time', '')}]")
+            new_lines.append(f"• 🆕 <b>{e['name']}</b> ({val_str}) [{e.get('time', '')}]")
         parts.append("✨ <b>New in Top 25:</b>\n" + "\n".join(new_lines))
 
     if len(parts) == 1:
