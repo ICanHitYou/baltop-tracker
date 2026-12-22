@@ -11,11 +11,11 @@ URL = "https://netherite.gg" + "/leaderboard/skyblock/money"
 STATE_FILE = "top25_verlauf.json"
 TZ = ZoneInfo("Europe/Berlin")
 
-CHECKS_PER_RUN = 15          # 2 Checks pro 5-Min-Lauf = ca. alle 2,5 Minuten
-SLEEP_BETWEEN_CHECKS = 180  # Sekunden Pause zwischen den zwei Checks
-MIN_DIFF_TRACK = 1_000_000  # Ab $1M Bewegung wird intern mitgezählt (0 = jede)
+CHECKS_PER_RUN = 15          # 15 Checks = ca. 45 Minuten Abdeckung pro Lauf
+SLEEP_BETWEEN_CHECKS = 180   # 3 Minuten Pause zwischen den Checks
+MIN_DIFF_TRACK = 1_000_000   # Ab $1M Bewegung wird intern mitgezählt (0 = jede)
 ACTIVE_MIN_CHANGES = 10      # Ab wie vielen Änderungen in 2h jemand als "daueraktiv" gilt
-is_two_hour_mark = (now.hour % 2 == 0) and (state.get("last_report_slot") != current_slot))
+
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 EVENT_NAME = os.environ.get("GITHUB_EVENT_NAME", "")
@@ -94,7 +94,6 @@ def load_state():
         return None
     with open(STATE_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
-    # Falls noch das alte Dateiformat vorliegt, automatisch umwandeln
     if "players" not in data:
         return {
             "last_report_slot": "",
@@ -153,6 +152,10 @@ def record_snapshot(state, current, now):
 
         players[key] = info
 
+    for key in list(players.keys()):
+        if key not in current:
+            del players[key]
+
 
 def build_and_send_summary(state, now):
     changes = state["window_changes"]
@@ -180,10 +183,10 @@ def build_and_send_summary(state, now):
     parts = [f"📊 <b>2h-Report Skyblock Top 25 ({now.strftime('%H:%M')} Uhr)</b>"]
 
     if active_list:
-        parts.append("🔥 <b>Immer wieder Bewegung (3+ Änderungen):</b>\n" + "\n\n".join(x[2] for x in active_list))
+        parts.append(f"🔥 <b>Immer wieder Bewegung ({ACTIVE_MIN_CHANGES}+ Änderungen):</b>\n" + "\n\n".join(x[2] for x in active_list))
 
     if single_list:
-        parts.append("📌 <b>Einzelne Änderungen (1–2x):</b>\n" + "\n\n".join(x[2] for x in single_list))
+        parts.append(f"📌 <b>Einzelne Änderungen (1–{ACTIVE_MIN_CHANGES - 1}x):</b>\n" + "\n\n".join(x[2] for x in single_list))
 
     if new_entries:
         new_lines = [f"• 🆕 <b>{e['name']}</b> auf #{e['rank']} ({e['raw']}, {e['time']})" for e in new_entries]
@@ -194,7 +197,6 @@ def build_and_send_summary(state, now):
 
     send_telegram("\n\n".join(parts))
 
-    # Fenster nach dem Report zurücksetzen
     state["window_changes"] = {}
     state["new_entries"] = []
 
@@ -229,7 +231,7 @@ def main():
 
     now = datetime.now(TZ)
     current_slot = f"{now.strftime('%Y-%m-%d')}-{now.hour // 2}"
-    is_two_hour_mark = (now.hour % 2 == 0) and (now.minute < 15) and (state.get("last_report_slot") != current_slot)
+    is_two_hour_mark = (now.hour % 2 == 0) and (state.get("last_report_slot") != current_slot)
     is_manual_test = (EVENT_NAME == "workflow_dispatch")
 
     if is_two_hour_mark or is_manual_test:
