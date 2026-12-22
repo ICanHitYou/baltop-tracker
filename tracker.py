@@ -5,7 +5,7 @@ import requests
 from datetime import datetime
 from playwright.sync_api import sync_playwright
 
-URL = "https://netherite.gg"
+URL = "https://netherite.gg" + "/leaderboard/skyblock/money"
 STATE_FILE = "top25_verlauf.json"
 MIN_DIFF_ALERT = 10_000_000  # Meldet Änderungen ab $10M (0 = jede Änderung melden)
 
