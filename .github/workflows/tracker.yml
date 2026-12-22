@@ -2,43 +2,47 @@ name: Netherite Top 25 Tracker
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/35 * * * *'
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 concurrency:
   group: netherite-tracker
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   track:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Repository laden
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Python einrichten
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Pakete & Browser installieren
+      - name: Install dependencies
         run: |
-          pip install requests playwright
+          pip install playwright requests
           playwright install chromium
 
-      - name: Top 25 abfragen
+      - name: Run tracker
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: python tracker.py
 
-      - name: Verlauf speichern
+      - name: Save history
         run: |
-          git config user.name "Tracker Bot"
-          git config user.email "bot@https://github.com"
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
           git add top25_verlauf.json
-          git diff --staged --quiet || (git commit -m "Update Top 25" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "Update Top 25 history"
+            git pull --rebase origin main || true
+            git push
+          fi
