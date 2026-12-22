@@ -232,25 +232,34 @@ def build_and_send_summary(state, now):
     other_list = []
 
     for key, entry in changes.items():
-        net_diff = entry["end_bal"] - entry["start_bal"]
-        plus = "+" if net_diff > 0 else ""
+        # Nur positive Gewinne aufsummieren (Abhebungen zählen nicht als Verlust)
+        earned = 0.0
+        for ev in entry["events"]:
+            m = re.search(r"\(\+([0-9\.]+)([KMBT]?)\)", ev)
+            if m:
+                earned += parse_money(m.group(1) + m.group(2))
+
+        earned_str = f"+{format_num(earned)} earned" if earned > 0 else "0 earned"
         summary_range = f"  {format_num(entry['start_bal'])} --&gt; {format_num(entry['end_bal'])}"
         steps = "\n".join(f"  {ev}" for ev in entry["events"])
 
-        if entry["count"] >= ACTIVE_MIN_CHANGES:
+        # Aktive Zeit berechnen (ab 2 Änderungen sinnvoll)
+        if entry["count"] >= 2:
             span_mins = (entry.get("last_ts", 0) - entry.get("first_ts", 0)) / 60.0
             active_dur = format_duration(span_mins + 2)
-            header = f"• <b>{entry['name']}</b> — {entry['count']}x (~{active_dur} active, {plus}{format_num(net_diff)} net)"
-            block = f"{header}\n{summary_range}\n  History:\n{steps}"
-            active_list.append((entry["count"], abs(net_diff), block))
-        elif entry.get("has_whale"):
-            header = f"• <b>{entry['name']}</b> — {entry['count']}x ({plus}{format_num(net_diff)} net)"
-            block = f"{header}\n{summary_range}\n  History:\n{steps}"
-            whale_list.append((abs(net_diff), entry["count"], block))
+            time_info = f"~{active_dur} active, "
         else:
-            header = f"• <b>{entry['name']}</b> — {entry['count']}x ({plus}{format_num(net_diff)} net)"
-            block = f"{header}\n{summary_range}\n  History:\n{steps}"
-            other_list.append((entry["count"], abs(net_diff), block))
+            time_info = ""
+
+        header = f"• <b>{entry['name']}</b> — {entry['count']}x ({time_info}{earned_str})"
+        block = f"{header}\n{summary_range}\n  History:\n{steps}"
+
+        if entry["count"] >= ACTIVE_MIN_CHANGES:
+            active_list.append((entry["count"], earned, block))
+        elif entry.get("has_whale"):
+            whale_list.append((earned, entry["count"], block))
+        else:
+            other_list.append((entry["count"], earned, block))
 
     active_list.sort(key=lambda x: (x[0], x[1]), reverse=True)
     whale_list.sort(key=lambda x: (x[0], x[1]), reverse=True)
@@ -281,6 +290,7 @@ def build_and_send_summary(state, now):
 
     state["window_changes"] = {}
     state["new_entries"] = []
+
 
 
 def build_and_send_daily_networth(state, now):
