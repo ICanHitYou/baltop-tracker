@@ -40,9 +40,10 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
+          git fetch origin main
+          git reset --soft origin/main
           git add top25_verlauf.json
           if ! git diff --staged --quiet; then
             git commit -m "Update Top 25 history"
-            git pull -X ours --no-edit origin main || true
             git push
           fi
