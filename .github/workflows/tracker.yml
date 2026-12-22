@@ -1,0 +1,39 @@
+name: Netherite Top 25 Tracker
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Pakete & Browser installieren
+        run: |
+          pip install requests playwright
+          playwright install chromium
+
+      - name: Top 25 abfragen
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python tracker.py
+
+      - name: Verlauf speichern
+        run: |
+          git config user.name "Tracker Bot"
+          git config user.email "bot@https://github.com"
+          git add top25_verlauf.json
+          git diff --staged --quiet || (git commit -m "Update Top 25" && git push)
