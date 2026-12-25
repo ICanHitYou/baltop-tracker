@@ -1,329 +1,377 @@
 {
-  "last_report_slot": "2026-12-25-8",
+  "last_report_slot": "2026-12-26-0",
   "players": {
     "t0giz": {
-      "rank": 2,
+      "rank": 3,
       "name": "T0GIZ",
-      "balance": 8007461491.58,
-      "raw": "$8,007,461,491.58",
-      "last_check_time": "16:34"
+      "balance": 9002628423.98,
+      "raw": "$9,002,628,423.98",
+      "last_check_time": "00:31"
     },
     "chrisblox": {
-      "rank": 8,
+      "rank": 9,
       "name": "Chrisblox",
       "balance": 2423084751.31,
       "raw": "$2,423,084,751.31",
-      "last_check_time": "16:34"
-    },
-    "ohprime_": {
-      "rank": 9,
-      "name": "OhPrime_",
-      "balance": 1976617488.99,
-      "raw": "$1,976,617,488.99",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
     "nirianthia": {
-      "rank": 22,
+      "rank": 20,
       "name": "Nirianthia",
-      "balance": 793373978.22,
-      "raw": "$793,373,978.22",
-      "last_check_time": "16:34"
+      "balance": 818373824.63,
+      "raw": "$818,373,824.63",
+      "last_check_time": "00:31"
     },
     ".wtb2bunnypro": {
       "rank": 19,
       "name": ".WTB2BunnyPro",
       "balance": 919012274.51,
       "raw": "$919,012,274.51",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
     "1emirf1": {
       "rank": 24,
       "name": "1EmirF1",
-      "balance": 702090245.51,
-      "raw": "$702,090,245.51",
-      "last_check_time": "16:34"
+      "balance": 680425185.41,
+      "raw": "$680,425,185.41",
+      "last_check_time": "00:31"
     },
     "tw1xb0r": {
       "rank": 1,
       "name": "Tw1xb0r",
-      "balance": 18419107006.26,
-      "raw": "$18,419,107,006.26",
-      "last_check_time": "16:34"
+      "balance": 18419858310.5,
+      "raw": "$18,419,858,310.50",
+      "last_check_time": "00:31"
     },
     ".sammywick": {
       "rank": 16,
       "name": ".SammyWick",
-      "balance": 1092490277.02,
-      "raw": "$1,092,490,277.02",
-      "last_check_time": "16:34"
+      "balance": 1091117319.25,
+      "raw": "$1,091,117,319.25",
+      "last_check_time": "00:31"
     },
     "gems007": {
-      "rank": 23,
+      "rank": 22,
       "name": "Gems007",
       "balance": 736540142.58,
       "raw": "$736,540,142.58",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
     "rileybt18": {
       "rank": 13,
       "name": "Rileybt18",
       "balance": 1442254671.22,
       "raw": "$1,442,254,671.22",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
     "killswitch3667": {
-      "rank": 11,
+      "rank": 12,
       "name": "KILLSWITCH3667",
       "balance": 1496266380.21,
       "raw": "$1,496,266,380.21",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
     "blyadfull": {
       "rank": 6,
       "name": "BlyadFull",
-      "balance": 3375905641.14,
-      "raw": "$3,375,905,641.14",
-      "last_check_time": "16:34"
+      "balance": 4497515176.46,
+      "raw": "$4,497,515,176.46",
+      "last_check_time": "00:31"
     },
     "mesutemre07": {
-      "rank": 17,
+      "rank": 18,
       "name": "mesutemre07",
-      "balance": 1003433029.09,
-      "raw": "$1,003,433,029.09",
-      "last_check_time": "16:34"
+      "balance": 967785702.0,
+      "raw": "$967,785,702.00",
+      "last_check_time": "00:31"
     },
     ".champ7wapdo": {
-      "rank": 5,
+      "rank": 7,
       "name": ".champ7wapdo",
       "balance": 3725436694.02,
       "raw": "$3,725,436,694.02",
-      "last_check_time": "16:34"
-    },
-    "mister_spaghetti": {
-      "rank": 12,
-      "name": "mister_spaghetti",
-      "balance": 1477549471.24,
-      "raw": "$1,477,549,471.24",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
     "doubledmydouble": {
-      "rank": 7,
+      "rank": 8,
       "name": "DoubledMyDouble",
       "balance": 2482509216.61,
       "raw": "$2,482,509,216.61",
-      "last_check_time": "16:34"
-    },
-    "xrockyy": {
-      "rank": 15,
-      "name": "xRocKyy",
-      "balance": 1108997204.93,
-      "raw": "$1,108,997,204.93",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
     "bchayden": {
       "rank": 4,
       "name": "bchayden",
-      "balance": 4568029065.8,
-      "raw": "$4,568,029,065.80",
-      "last_check_time": "16:34"
-    },
-    "2inchgrinch_": {
-      "rank": 3,
-      "name": "2InchGrinch_",
-      "balance": 4991883922.74,
-      "raw": "$4,991,883,922.74",
-      "last_check_time": "16:34"
-    },
-    "wangdoodleboi": {
-      "rank": 20,
-      "name": "wangdoodleboi",
-      "balance": 815982988.16,
-      "raw": "$815,982,988.16",
-      "last_check_time": "16:34"
-    },
-    "olivernp": {
-      "rank": 10,
-      "name": "Olivernp",
-      "balance": 1936766629.95,
-      "raw": "$1,936,766,629.95",
-      "last_check_time": "16:34"
+      "balance": 4610534955.65,
+      "raw": "$4,610,534,955.65",
+      "last_check_time": "00:31"
     },
     "isqe": {
       "rank": 21,
       "name": "isqe",
       "balance": 810246623.04,
       "raw": "$810,246,623.04",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
     "lourenss": {
-      "rank": 18,
+      "rank": 10,
       "name": "Lourenss",
-      "balance": 946580546.68,
-      "raw": "$946,580,546.68",
-      "last_check_time": "16:34"
+      "balance": 2255274850.59,
+      "raw": "$2,255,274,850.59",
+      "last_check_time": "00:31"
+    },
+    ".kaci1631": {
+      "rank": 14,
+      "name": ".Kaci1631",
+      "balance": 1263253631.64,
+      "raw": "$1,263,253,631.64",
+      "last_check_time": "00:31"
+    },
+    "ohprime_": {
+      "rank": 2,
+      "name": "OhPrime_",
+      "balance": 12562110656.03,
+      "raw": "$12,562,110,656.03",
+      "last_check_time": "00:31"
     },
     "sarzentto": {
       "rank": 25,
       "name": "sarzentto",
       "balance": 668700447.72,
       "raw": "$668,700,447.72",
-      "last_check_time": "16:34"
+      "last_check_time": "00:31"
     },
-    "tipurciolek": {
-      "rank": 14,
-      "name": "Tipurciolek",
-      "balance": 1118887964.38,
-      "raw": "$1,118,887,964.38",
-      "last_check_time": "16:34"
+    "mister_spaghetti": {
+      "rank": 5,
+      "name": "mister_spaghetti",
+      "balance": 4539008891.49,
+      "raw": "$4,539,008,891.49",
+      "last_check_time": "00:31"
+    },
+    "hippo312": {
+      "rank": 17,
+      "name": "Hippo312",
+      "balance": 1012707503.15,
+      "raw": "$1,012,707,503.15",
+      "last_check_time": "00:31"
+    },
+    "icanhityou": {
+      "rank": 23,
+      "name": "ICanHitYou",
+      "balance": 696448810.56,
+      "raw": "$696,448,810.56",
+      "last_check_time": "00:31"
+    },
+    "cullinlarp": {
+      "rank": 11,
+      "name": "CullinLarp",
+      "balance": 2089131073.95,
+      "raw": "$2,089,131,073.95",
+      "last_check_time": "00:31"
+    },
+    "2inchgrinch_": {
+      "rank": 15,
+      "name": "2InchGrinch_",
+      "balance": 1166171037.49,
+      "raw": "$1,166,171,037.49",
+      "last_check_time": "00:31"
     }
   },
   "window_changes": {
-    "bchayden": {
-      "name": "bchayden",
-      "start_bal": 4456534224.85,
-      "start_raw": "$4,456,534,224.85",
-      "end_bal": 4569258780.8,
-      "end_raw": "$4,569,258,780.80",
-      "rank": 4,
-      "count": 1,
-      "first_ts": 1798210985.474251,
-      "last_ts": 1798210985.474251,
+    "ohprime_": {
+      "name": "OhPrime_",
+      "start_bal": 9809864887.83,
+      "start_raw": "$9,809,864,887.83",
+      "end_bal": 12562110656.03,
+      "end_raw": "$12,562,110,656.03",
+      "rank": 2,
+      "count": 19,
+      "first_ts": 1798239771.11401,
+      "last_ts": 1798241490.860617,
       "events": [
-        "4.46B --&gt; 4.57B (+112.72M) [16:01\u201316:03]"
+        "9.81B --&gt; 9.90B (+94.1M) [00:01\u201300:02]",
+        "9.90B --&gt; 11.00B (+1.10B) [00:02\u201300:04]",
+        "11.00B --&gt; 10.70B (-299.75M) [00:04\u201300:06]",
+        "10.70B --&gt; 10.80B (+91.59M) [00:06\u201300:07]",
+        "10.80B --&gt; 10.93B (+130.08M) [00:07\u201300:09]",
+        "10.93B --&gt; 11.04B (+114.4M) [00:09\u201300:10]",
+        "11.04B --&gt; 11.17B (+128.81M) [00:10\u201300:12]",
+        "11.17B --&gt; 11.29B (+122.43M) [00:12\u201300:13]",
+        "11.29B --&gt; 11.41B (+117.97M) [00:13\u201300:15]",
+        "11.41B --&gt; 11.53B (+114.97M) [00:15\u201300:17]",
+        "11.53B --&gt; 11.65B (+126.99M) [00:17\u201300:18]",
+        "11.65B --&gt; 11.77B (+115.16M) [00:18\u201300:20]",
+        "11.77B --&gt; 11.89B (+122.52M) [00:20\u201300:21]",
+        "11.89B --&gt; 12.01B (+115.46M) [00:21\u201300:23]",
+        "12.01B --&gt; 12.09B (+88.57M) [00:23\u201300:25]",
+        "12.09B --&gt; 12.20B (+104.52M) [00:25\u201300:26]",
+        "12.20B --&gt; 12.32B (+120.36M) [00:26\u201300:28]",
+        "12.32B --&gt; 12.44B (+123.9M) [00:28\u201300:29]",
+        "12.44B --&gt; 12.56B (+119.57M) [00:29\u201300:31]"
+      ]
+    },
+    "cullinlarp": {
+      "name": "CullinLarp",
+      "start_bal": 5840981627.04,
+      "start_raw": "$5,840,981,627.04",
+      "end_bal": 2089131073.95,
+      "end_raw": "$2,089,131,073.95",
+      "rank": 11,
+      "count": 12,
+      "first_ts": 1798239771.11401,
+      "last_ts": 1798241490.860617,
+      "events": [
+        "5.84B --&gt; 5.98B (+143.96M) [00:01\u201300:02]",
+        "746.45M --&gt; 870.65M (+124.2M) [00:13\u201300:15]",
+        "870.65M --&gt; 991.89M (+121.24M) [00:15\u201300:17]",
+        "991.89M --&gt; 1.13B (+137.05M) [00:17\u201300:18]",
+        "1.13B --&gt; 1.25B (+121.84M) [00:18\u201300:20]",
+        "1.25B --&gt; 1.39B (+139.03M) [00:20\u201300:21]",
+        "1.39B --&gt; 1.52B (+129.55M) [00:21\u201300:23]",
+        "1.52B --&gt; 1.61B (+94.23M) [00:23\u201300:25]",
+        "1.61B --&gt; 1.73B (+114.82M) [00:25\u201300:26]",
+        "1.73B --&gt; 1.86B (+127.2M) [00:26\u201300:28]",
+        "1.86B --&gt; 1.99B (+131.85M) [00:28\u201300:29]",
+        "1.99B --&gt; 2.09B (+101.67M) [00:29\u201300:31]"
       ]
     },
     "mister_spaghetti": {
       "name": "mister_spaghetti",
-      "start_bal": 4228810230.15,
-      "start_raw": "$4,228,810,230.15",
-      "end_bal": 1477549471.24,
-      "end_raw": "$1,477,549,471.24",
-      "rank": 12,
-      "count": 21,
-      "first_ts": 1798210985.474251,
-      "last_ts": 1798212896.614219,
+      "start_bal": 4162207501.32,
+      "start_raw": "$4,162,207,501.32",
+      "end_bal": 4539008891.49,
+      "end_raw": "$4,539,008,891.49",
+      "rank": 5,
+      "count": 6,
+      "first_ts": 1798239771.11401,
+      "last_ts": 1798240248.912235,
       "events": [
-        "4.23B --&gt; 4.34B (+112.93M) [16:01\u201316:03]",
-        "4.34B --&gt; 4.46B (+115.43M) [16:03\u201316:04]",
-        "4.46B --&gt; 4.56B (+101.23M) [16:04\u201316:06]",
-        "4.56B --&gt; 4.66B (+99.76M) [16:06\u201316:07]",
-        "4.66B --&gt; 4.77B (+113.24M) [16:07\u201316:09]",
-        "4.77B --&gt; 4.87B (+100.85M) [16:09\u201316:11]",
-        "4.87B --&gt; 4.99B (+117.69M) [16:11\u201316:12]",
-        "4.99B --&gt; 5.10B (+110.56M) [16:12\u201316:14]",
-        "5.10B --&gt; 5.20B (+103.61M) [16:14\u201316:15]",
-        "5.20B --&gt; 5.32B (+116.09M) [16:15\u201316:17]",
-        "5.32B --&gt; 5.42B (+101.07M) [16:17\u201316:19]",
-        "5.42B --&gt; 5.54B (+116.06M) [16:19\u201316:20]",
-        "5.54B --&gt; 618.94M (-4.92B) [16:20\u201316:22]",
-        "618.94M --&gt; 722.59M (+103.65M) [16:22\u201316:23]",
-        "722.59M --&gt; 819.58M (+96.99M) [16:23\u201316:25]",
-        "819.58M --&gt; 933.32M (+113.74M) [16:25\u201316:26]",
-        "933.32M --&gt; 1.04B (+102.34M) [16:26\u201316:28]",
-        "1.04B --&gt; 1.15B (+117.58M) [16:28\u201316:30]",
-        "1.15B --&gt; 1.26B (+107.89M) [16:30\u201316:31]",
-        "1.26B --&gt; 1.36B (+102.4M) [16:31\u201316:33]",
-        "1.36B --&gt; 1.48B (+114.03M) [16:33\u201316:34]"
+        "4.16B --&gt; 4.18B (+16.41M) [00:01\u201300:02]",
+        "4.18B --&gt; 4.22B (+40.49M) [00:02\u201300:04]",
+        "4.22B --&gt; 4.30B (+83.03M) [00:04\u201300:06]",
+        "4.30B --&gt; 4.38B (+81M) [00:06\u201300:07]",
+        "4.38B --&gt; 4.48B (+92.33M) [00:07\u201300:09]",
+        "4.48B --&gt; 4.54B (+63.53M) [00:09\u201300:10]"
       ]
     },
-    "tipurciolek": {
-      "name": "Tipurciolek",
-      "start_bal": 3890999811.42,
-      "start_raw": "$3,890,999,811.42",
-      "end_bal": 1118887964.38,
-      "end_raw": "$1,118,887,964.38",
-      "rank": 14,
-      "count": 9,
-      "first_ts": 1798210985.474251,
-      "last_ts": 1798212896.614219,
-      "events": [
-        "3.89B --&gt; 3.95B (+62.69M) [16:01\u201316:03]",
-        "656.97M --&gt; 712.83M (+55.85M) [16:22\u201316:23]",
-        "712.83M --&gt; 767.43M (+54.6M) [16:23\u201316:25]",
-        "767.43M --&gt; 829.2M (+61.77M) [16:25\u201316:26]",
-        "829.2M --&gt; 883.43M (+54.23M) [16:26\u201316:28]",
-        "883.43M --&gt; 946.71M (+63.28M) [16:28\u201316:30]",
-        "946.71M --&gt; 1.00B (+57.45M) [16:30\u201316:31]",
-        "1.00B --&gt; 1.06B (+54.31M) [16:31\u201316:33]",
-        "1.06B --&gt; 1.12B (+60.42M) [16:33\u201316:34]"
-      ]
-    },
-    ".sammywick": {
-      "name": ".SammyWick",
-      "start_bal": 1146530068.27,
-      "start_raw": "$1,146,530,068.27",
-      "end_bal": 1092528468.27,
-      "end_raw": "$1,092,528,468.27",
+    "2inchgrinch_": {
+      "name": "2InchGrinch_",
+      "start_bal": 773196319.01,
+      "start_raw": "$773,196,319.01",
+      "end_bal": 1166171037.49,
+      "end_raw": "$1,166,171,037.49",
       "rank": 15,
-      "count": 2,
-      "first_ts": 1798211846.390308,
-      "last_ts": 1798211941.784988,
+      "count": 7,
+      "first_ts": 1798239771.11401,
+      "last_ts": 1798241490.860617,
       "events": [
-        "1.15B --&gt; 1.14B (-3M) [16:15\u201316:17]",
-        "1.14B --&gt; 1.09B (-51M) [16:17\u201316:19]"
+        "773.2M --&gt; 775.38M (+2.18M) [00:01\u201300:02]",
+        "775.38M --&gt; 789.47M (+14.09M) [00:02\u201300:04]",
+        "789.94M --&gt; 798.47M (+8.52M) [00:09\u201300:10]",
+        "754.12M --&gt; 861.19M (+107.07M) [00:25\u201300:26]",
+        "861.19M --&gt; 959.39M (+98.2M) [00:26\u201300:28]",
+        "959.39M --&gt; 1.06B (+102.38M) [00:28\u201300:29]",
+        "1.06B --&gt; 1.17B (+104.4M) [00:29\u201300:31]"
+      ]
+    },
+    "icanhityou": {
+      "name": "ICanHitYou",
+      "start_bal": 680763573.33,
+      "start_raw": "$680,763,573.33",
+      "end_bal": 696448810.56,
+      "end_raw": "$696,448,810.56",
+      "rank": 23,
+      "count": 5,
+      "first_ts": 1798239962.451122,
+      "last_ts": 1798241203.95266,
+      "events": [
+        "680.76M --&gt; 682.7M (+1.94M) [00:04\u201300:06]",
+        "682.7M --&gt; 675.45M (-7.25M) [00:12\u201300:13]",
+        "675.46M --&gt; 685.53M (+10.07M) [00:17\u201300:18]",
+        "685.53M --&gt; 693.85M (+8.32M) [00:18\u201300:20]",
+        "693.85M --&gt; 696.45M (+2.6M) [00:25\u201300:26]"
+      ]
+    },
+    "t0giz": {
+      "name": "T0GIZ",
+      "start_bal": 9000677894.84,
+      "start_raw": "$9,000,677,894.84",
+      "end_bal": 9002628423.98,
+      "end_raw": "$9,002,628,423.98",
+      "rank": 3,
+      "count": 1,
+      "first_ts": 1798240917.537566,
+      "last_ts": 1798240917.537566,
+      "events": [
+        "9.00B --&gt; 9.00B (+1.95M) [00:20\u201300:21]"
       ]
     }
   },
   "new_entries": [
     {
-      "name": "sarzentto",
-      "balance": 668700447.72,
-      "time": "16:04"
+      "name": "wangdoodleboi",
+      "balance": 665229472.67,
+      "time": "00:04"
     },
     {
-      "name": "Blobblob12345",
-      "balance": 605449389.88,
-      "time": "16:15"
+      "name": ".ke32672",
+      "balance": 658375292.1,
+      "time": "00:12"
     },
     {
-      "name": "Tipurciolek",
-      "balance": 656973280.47,
-      "time": "16:22"
+      "name": "CullinLarp",
+      "balance": 746448656.37,
+      "time": "00:13"
+    },
+    {
+      "name": "2InchGrinch_",
+      "balance": 754122103.49,
+      "time": "00:25"
     }
   ],
-  "last_daily_date": "2026-12-24",
+  "last_daily_date": "2026-12-25",
   "networth": {
     "bchayden": {
       "name": "bchayden",
-      "est_networth": 90301791219.59,
-      "visible_bal": 4568029065.8,
-      "total_gained": 85081958368.12,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 90344297109.44,
+      "visible_bal": 4610534955.65,
+      "total_gained": 85124464257.97,
+      "last_seen": "2026-12-26 00:31"
     },
     "t0giz": {
       "name": "T0GIZ",
-      "est_networth": 8007473872.24,
-      "visible_bal": 8007461491.58,
-      "total_gained": 1379467221.9399996,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 9002640804.64,
+      "visible_bal": 9002628423.98,
+      "total_gained": 2374634154.339999,
+      "last_seen": "2026-12-26 00:31"
     },
     "mister_spaghetti": {
       "name": "mister_spaghetti",
-      "est_networth": 51789134251.490005,
-      "visible_bal": 1477549471.24,
-      "total_gained": 45542622972.00998,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 59390513055.87002,
+      "visible_bal": 4539008891.49,
+      "total_gained": 53144001776.38999,
+      "last_seen": "2026-12-26 00:31"
     },
     "xrockyy": {
       "name": "xRocKyy",
-      "est_networth": 35474605001.569984,
-      "visible_bal": 1108997204.93,
-      "total_gained": 33959230117.819996,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 41942185278.529976,
+      "visible_bal": 7576577481.89,
+      "total_gained": 40426810394.77999,
+      "last_seen": "2026-12-25 20:44"
     },
     "2inchgrinch_": {
       "name": "2InchGrinch_",
-      "est_networth": 118675192596.08998,
-      "visible_bal": 4991883922.74,
-      "total_gained": 115017149137.62999,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 119232006472.19995,
+      "visible_bal": 1166171037.49,
+      "total_gained": 115573963013.73996,
+      "last_seen": "2026-12-26 00:31"
     },
     "blyadfull": {
       "name": "BlyadFull",
-      "est_networth": 4112044416.99,
-      "visible_bal": 3375905641.14,
-      "total_gained": 483517364.0999999,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 5233653952.309999,
+      "visible_bal": 4497515176.46,
+      "total_gained": 1605126899.42,
+      "last_seen": "2026-12-26 00:31"
     },
     "thickyminaj": {
       "name": "ThickyMinaj",
@@ -334,45 +382,45 @@
     },
     "olivernp": {
       "name": "Olivernp",
-      "est_networth": 9254107013.189999,
-      "visible_bal": 1936766629.95,
-      "total_gained": 6652684008.600002,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 13918766125.860006,
+      "visible_bal": 842599687.4,
+      "total_gained": 11317343121.27001,
+      "last_seen": "2026-12-25 22:47"
     },
     "chrisblox": {
       "name": "Chrisblox",
       "est_networth": 2423084751.31,
       "visible_bal": 2423084751.31,
       "total_gained": 0.0,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "killswitch3667": {
       "name": "KILLSWITCH3667",
       "est_networth": 11698911046.519997,
       "visible_bal": 1496266380.21,
       "total_gained": 9565781030.970001,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "tipurciolek": {
       "name": "Tipurciolek",
-      "est_networth": 42459124668.61005,
-      "visible_bal": 1118887964.38,
-      "total_gained": 38914496403.280014,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 48746012793.31006,
+      "visible_bal": 3976565615.99,
+      "total_gained": 45201384527.98003,
+      "last_seen": "2026-12-25 23:42"
     },
     "ohprime_": {
       "name": "OhPrime_",
-      "est_networth": 1976617488.99,
-      "visible_bal": 1976617488.99,
-      "total_gained": 0.0,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 14655223474.580002,
+      "visible_bal": 12562110656.03,
+      "total_gained": 12678605985.59,
+      "last_seen": "2026-12-26 00:31"
     },
     "icanhityou": {
       "name": "ICanHitYou",
-      "est_networth": 1884046370.93,
-      "visible_bal": 542101254.09,
-      "total_gained": 71278526.73000002,
-      "last_seen": "2026-12-25 11:42"
+      "est_networth": 1906983202.98,
+      "visible_bal": 696448810.56,
+      "total_gained": 94215358.77999985,
+      "last_seen": "2026-12-26 00:31"
     },
     "ajdoo": {
       "name": "Ajdoo",
@@ -397,10 +445,10 @@
     },
     "nirianthia": {
       "name": "Nirianthia",
-      "est_networth": 1583961305.3200002,
-      "visible_bal": 793373978.22,
-      "total_gained": 564097000.7499998,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 1608961151.73,
+      "visible_bal": 818373824.63,
+      "total_gained": 589096847.1599997,
+      "last_seen": "2026-12-26 00:31"
     },
     "ghcn": {
       "name": "ghcn",
@@ -414,14 +462,14 @@
       "est_networth": 919012274.51,
       "visible_bal": 919012274.51,
       "total_gained": 0.0,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "doubledmydouble": {
       "name": "DoubledMyDouble",
       "est_networth": 16616774462.579998,
       "visible_bal": 2482509216.61,
       "total_gained": 15827402927.45,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "bestsologrinder": {
       "name": "BestSoloGrinder",
@@ -435,14 +483,14 @@
       "est_networth": 668700447.72,
       "visible_bal": 668700447.72,
       "total_gained": 0.0,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "rileybt18": {
       "name": "Rileybt18",
       "est_networth": 1782062834.39,
       "visible_bal": 1442254671.22,
       "total_gained": 1335140043.23,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "ashadri": {
       "name": "AshAdri",
@@ -453,10 +501,10 @@
     },
     "tw1xb0r": {
       "name": "Tw1xb0r",
-      "est_networth": 28649975553.089993,
-      "visible_bal": 18419107006.26,
-      "total_gained": 28024085912.379993,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 28650726857.329994,
+      "visible_bal": 18419858310.5,
+      "total_gained": 28024837216.619995,
+      "last_seen": "2026-12-26 00:31"
     },
     ".planetlord82873": {
       "name": ".Planetlord82873",
@@ -474,24 +522,24 @@
     },
     "lourenss": {
       "name": "Lourenss",
-      "est_networth": 3547377624.5600014,
-      "visible_bal": 946580546.68,
-      "total_gained": 2648095106.66,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 6832178205.38,
+      "visible_bal": 2255274850.59,
+      "total_gained": 5932895687.479999,
+      "last_seen": "2026-12-26 00:31"
     },
     ".ke32672": {
       "name": ".ke32672",
       "est_networth": 4733644647.320001,
-      "visible_bal": 1414816922.74,
+      "visible_bal": 658375292.1,
       "total_gained": 1513326757.4999995,
-      "last_seen": "2026-12-23 20:02"
+      "last_seen": "2026-12-26 00:12"
     },
     "1emirf1": {
       "name": "1EmirF1",
-      "est_networth": 1083569113.3600001,
-      "visible_bal": 702090245.51,
-      "total_gained": 279943.8000000715,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 1084521092.23,
+      "visible_bal": 680425185.41,
+      "total_gained": 1231922.6700000763,
+      "last_seen": "2026-12-26 00:31"
     },
     ".lakiya1822": {
       "name": ".lakiya1822",
@@ -505,7 +553,7 @@
       "est_networth": 605449389.88,
       "visible_bal": 605449389.88,
       "total_gained": 0.0,
-      "last_seen": "2026-12-25 16:20"
+      "last_seen": "2026-12-25 22:43"
     },
     "lovvaa": {
       "name": "lovvaa",
@@ -526,7 +574,7 @@
       "est_networth": 737123011.4,
       "visible_bal": 736540142.58,
       "total_gained": 318608990.14,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "atreyu89": {
       "name": "Atreyu89",
@@ -538,9 +586,9 @@
     ".sammywick": {
       "name": ".SammyWick",
       "est_networth": 1150004388.27,
-      "visible_bal": 1092490277.02,
+      "visible_bal": 1091117319.25,
       "total_gained": 146760651.34000003,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "apeking42": {
       "name": "ApeKing42",
@@ -565,50 +613,66 @@
     },
     "mesutemre07": {
       "name": "mesutemre07",
-      "est_networth": 1017113029.09,
-      "visible_bal": 1003433029.09,
-      "total_gained": 2047.0600000619888,
-      "last_seen": "2026-12-25 16:34"
+      "est_networth": 1017371196.9,
+      "visible_bal": 967785702.0,
+      "total_gained": 260214.87000000477,
+      "last_seen": "2026-12-26 00:31"
     },
     ".champ7wapdo": {
       "name": ".champ7wapdo",
       "est_networth": 3725436694.02,
       "visible_bal": 3725436694.02,
       "total_gained": 3310152309.08,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     ".kaci1631": {
       "name": ".Kaci1631",
-      "est_networth": 924699877.64,
-      "visible_bal": 924699877.64,
+      "est_networth": 1263253631.64,
+      "visible_bal": 1263253631.64,
       "total_gained": 14265577.870000005,
-      "last_seen": "2026-12-25 11:14"
+      "last_seen": "2026-12-26 00:31"
     },
     "wangdoodleboi": {
       "name": "wangdoodleboi",
       "est_networth": 971969452.8599999,
-      "visible_bal": 815982988.16,
+      "visible_bal": 665229472.67,
       "total_gained": 245283.91999983788,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:23"
     },
     "isqe": {
       "name": "isqe",
       "est_networth": 1000529617.11,
       "visible_bal": 810246623.04,
       "total_gained": 130017.1100000143,
-      "last_seen": "2026-12-25 16:34"
+      "last_seen": "2026-12-26 00:31"
     },
     "hippo312": {
       "name": "Hippo312",
-      "est_networth": 731324687.51,
-      "visible_bal": 731324687.51,
-      "total_gained": 53177127.31999993,
-      "last_seen": "2026-12-25 16:14"
+      "est_networth": 1052240287.4,
+      "visible_bal": 1012707503.15,
+      "total_gained": 374092727.2099999,
+      "last_seen": "2026-12-26 00:31"
+    },
+    "cullinlarp": {
+      "name": "CullinLarp",
+      "est_networth": 20682983442.449997,
+      "visible_bal": 2089131073.95,
+      "total_gained": 13106405960.560003,
+      "last_seen": "2026-12-26 00:31"
+    },
+    "thegrassblock67": {
+      "name": "TheGrassBlock67",
+      "est_networth": 1033258938.58,
+      "visible_bal": 841248938.58,
+      "total_gained": 380461.60000002384,
+      "last_seen": "2026-12-25 21:39"
     }
   },
   "last_weekly_reset": "",
-  "window_start_ts": 1798210879.544282,
-  "last_check_ts": 1798212896.614219,
-  "tracked_seconds": 2017.069936990738,
-  "whale_jumps": []
+  "window_start_ts": 1798239672.870068,
+  "last_check_ts": 1798241490.860617,
+  "tracked_seconds": 1817.9905488491058,
+  "whale_jumps": [
+    "\u2022 <b>OhPrime_</b>: 9.90B --&gt; 11.00B (+1.10B) [00:02\u201300:04]"
+  ]
 }
